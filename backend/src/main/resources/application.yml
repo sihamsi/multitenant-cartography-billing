@@ -1,0 +1,97 @@
+server:
+  port: ${SERVER_PORT:8089}
+
+spring:
+  datasource:
+    url: ${DATABASE_URL:jdbc:postgresql://localhost:5433/tenant_cartography}
+    username: ${DATABASE_USERNAME:postgres}
+    password: ${DATABASE_PASSWORD:123456789}
+    driver-class-name: org.postgresql.Driver
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    open-in-view: false
+    properties:
+      hibernate:
+        format_sql: true
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+    # Pin Flyway to the primary datasource (prevents it from picking up tmsDataSource)
+    url: ${DATABASE_URL:jdbc:postgresql://localhost:5433/tenant_cartography}
+    user: ${DATABASE_USERNAME:postgres}
+    password: ${DATABASE_PASSWORD:123456789}
+  security:
+    oauth2:
+      resourceserver:
+        jwt:
+          issuer-uri: ${KEYCLOAK_ISSUER_URI:http://localhost:8686/realms/master}
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+
+springdoc:
+  api-docs:
+    path: /v3/api-docs
+  swagger-ui:
+    path: /swagger-ui.html
+    tags-sorter: alpha
+    operations-sorter: alpha
+  info:
+    title: GeoTenant Cartography API
+    description: Multi-tenant geocoding, reverse geocoding and route polyline service
+    version: 1.0.0
+
+app:
+  # Admin credentials for local JWT-based admin login
+  admin:
+    email: ${CARTO_ADMIN_EMAIL:admin@example.com}
+    password: ${CARTO_ADMIN_PASSWORD:123456789}
+  keycloak:
+    tenant-a:
+      issuer-uri: ${KEYCLOAK_TENANT_A_ISSUER_URI:http://localhost:8686/realms/tenant-a}
+      realm: tenant-a
+    tenant-b:
+      issuer-uri: ${KEYCLOAK_TENANT_B_ISSUER_URI:http://localhost:8686/realms/tenant-b}
+      realm: tenant-b
+  # Read-only per-tenant TMS databases — party/carrier location data for the map.
+  # Each tenant reads from its OWN database (tenants never share location data).
+  tms:
+    default-tenant: ${TMS_DEFAULT_TENANT:tenant-a}
+    tenants:
+      tenant-a:
+        url: ${TMS_TENANT_A_DATABASE_URL:jdbc:postgresql://localhost:5433/tms_tenant_a}
+        username: ${TMS_TENANT_A_DATABASE_USERNAME:postgres}
+        password: ${TMS_TENANT_A_DATABASE_PASSWORD:123456789}
+      tenant-b:
+        url: ${TMS_TENANT_B_DATABASE_URL:jdbc:postgresql://localhost:5433/tms_tenant_b}
+        username: ${TMS_TENANT_B_DATABASE_USERNAME:postgres}
+        password: ${TMS_TENANT_B_DATABASE_PASSWORD:123456789}
+  dev:
+    bypass-auth: ${CARTO_DEV_BYPASS_AUTH:true}
+  cors:
+    allowed-origins: ${CARTO_CORS_ALLOWED_ORIGINS:http://localhost:5178,http://localhost:4200,http://localhost:3000}
+  internal-api-key: ${CARTO_INTERNAL_API_KEY:local-dev-internal-key}
+  crypto:
+    secret: ${CARTO_CRYPTO_SECRET:local-dev-cartography-secret-key-32b}
+  # Billing economics — single source of truth (see PricingProperties)
+  pricing:
+    usd-to-eur: ${CARTO_USD_TO_EUR:0.92}
+    # Tenant price = Google cost (EUR) × markup. 2.0 = 50% gross margin. MUST be > 1.0.
+    markup-multiplier: ${CARTO_PRICING_MARKUP:2.0}
+  carto:
+    defaults:
+      enabled: ${CARTO_DEFAULT_ENABLED:true}
+      google-maps-javascript-api-key: ${CARTO_DEFAULT_GOOGLE_MAPS_JS_API_KEY:}
+    geocoding:
+      google:
+        # SECURITY: never hardcode the key here. Set CARTO_GOOGLE_GEOCODING_API_KEY in the env.
+        api-key: ${CARTO_GOOGLE_GEOCODING_API_KEY:}
+        base-url: ${CARTO_GOOGLE_GEOCODING_BASE_URL:https://maps.googleapis.com/maps/api/geocode/json}
+    routing:
+      google:
+        api-key: ${CARTO_GOOGLE_DIRECTIONS_API_KEY:${CARTO_GOOGLE_GEOCODING_API_KEY:}}
+        base-url: ${CARTO_GOOGLE_DIRECTIONS_BASE_URL:https://maps.googleapis.com/maps/api/directions/json}

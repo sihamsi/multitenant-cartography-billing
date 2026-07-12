@@ -1,0 +1,32 @@
+# Build output
+build/
+out/
+bin/
+*.class
+
+# Gradle
+.gradle/
+gradle-app.setting
+!gradle-wrapper.jar
+
+# Local secrets / overrides (never commit)
+.env
+.env.local
+application-local.yml
+application-local.properties
+application-secret*.yml
+application-secret*.properties
+
+# IDE
+.idea/
+*.iml
+*.ipr
+*.iws
+.vscode/
+.settings/
+.classpath
+.project
+
+# OS / logs
+.DS_Store
+*.log
