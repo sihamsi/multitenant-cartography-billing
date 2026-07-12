@@ -1,0 +1,72 @@
+openapi: 3.0.3
+info:
+  title: Tenant Cartography API
+  version: v1
+servers:
+  - url: /api/carto/v1
+paths:
+  /maps/client-config:
+    get:
+      summary: Get tenant map client configuration
+      security:
+        - bearerAuth: []
+      responses:
+        "200":
+          description: Tenant map config
+  /maps/geocode-address:
+    post:
+      summary: Geocode an address for current tenant
+      security:
+        - bearerAuth: []
+      responses:
+        "200":
+          description: Geocode result
+  /maps/reverse-geocode:
+    post:
+      summary: Reverse geocode coordinates
+      security:
+        - bearerAuth: []
+      responses:
+        "200":
+          description: Reverse geocode result
+  /maps/route-polyline:
+    post:
+      summary: Build a route polyline preview
+      security:
+        - bearerAuth: []
+      responses:
+        "200":
+          description: Route polyline result
+  /maps/tenant-settings:
+    get:
+      summary: Read tenant map settings
+      security:
+        - bearerAuth: []
+      responses:
+        "200":
+          description: Tenant settings
+    put:
+      summary: Update tenant map settings
+      security:
+        - bearerAuth: []
+      responses:
+        "200":
+          description: Updated tenant settings
+  /tenants/bootstrap:
+    post:
+      summary: Initialize tenant defaults (internal call)
+      parameters:
+        - in: header
+          name: X-Internal-Api-Key
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Bootstrap done
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
