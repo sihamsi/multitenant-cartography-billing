@@ -1,0 +1,336 @@
+/* Leaflet CSS — must come before @tailwind directives */
+@import 'leaflet/dist/leaflet.css';
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ─────────────────────────────────────────────────────────────
+   Light theme — white surfaces + navy #002060
+   Editorial serif headings (Fraunces) for a crafted, human feel
+   ───────────────────────────────────────────────────────────── */
+
+@layer base {
+  * {
+    @apply border-panel-border;
+  }
+  html {
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  body {
+    background: #f4f6fb;
+    /* Faint navy bloom from the top — keeps the white surface from feeling flat */
+    background-image:
+      radial-gradient(ellipse 120% 80% at 50% -10%, rgba(0, 32, 96, 0.06), transparent 60%);
+    @apply text-ink-50 font-sans antialiased;
+    overflow: hidden;
+  }
+
+  /* Headings inherit the editorial serif by default */
+  h1, h2 {
+    @apply font-display;
+    color: #002060;
+    letter-spacing: -0.02em;
+  }
+
+  ::-webkit-scrollbar {
+    width: 7px;
+    height: 7px;
+  }
+  ::-webkit-scrollbar-track {
+    @apply bg-transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: rgba(0, 32, 96, 0.18);
+    border-radius: 9999px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: rgba(0, 32, 96, 0.35);
+  }
+  ::selection {
+    background: rgba(0, 32, 96, 0.16);
+    color: #002060;
+  }
+}
+
+/* ─── Leaflet overrides ─── */
+.leaflet-container {
+  background: #e8edf6;
+  font-family: 'Inter', sans-serif;
+}
+
+.leaflet-control-zoom {
+  border: none !important;
+  box-shadow: 0 8px 24px -8px rgba(15, 27, 51, 0.25) !important;
+  overflow: hidden;
+  border-radius: 12px !important;
+}
+
+.leaflet-control-zoom a {
+  background: rgba(255, 255, 255, 0.95) !important;
+  backdrop-filter: blur(8px);
+  color: #475569 !important;
+  border: 1px solid rgba(0, 32, 96, 0.10) !important;
+  transition: all 0.15s ease !important;
+  width: 34px !important;
+  height: 34px !important;
+  line-height: 34px !important;
+  font-size: 17px !important;
+}
+
+.leaflet-control-zoom a:hover {
+  background: #ffffff !important;
+  color: #002060 !important;
+}
+
+.leaflet-control-attribution {
+  background: rgba(255, 255, 255, 0.85) !important;
+  color: #94a3b8 !important;
+  font-size: 10px !important;
+  padding: 2px 6px !important;
+  border-radius: 4px 0 0 0 !important;
+}
+
+.leaflet-control-attribution a {
+  color: #64748b !important;
+}
+
+.leaflet-popup-content-wrapper {
+  background: #ffffff !important;
+  color: #0f1b33 !important;
+  border: 1px solid rgba(0, 32, 96, 0.12) !important;
+  border-radius: 14px !important;
+  box-shadow: 0 20px 44px -14px rgba(15, 27, 51, 0.25) !important;
+  padding: 0 !important;
+}
+
+.leaflet-popup-content {
+  margin: 0 !important;
+}
+
+.leaflet-popup-tip {
+  background: #ffffff !important;
+}
+
+.leaflet-popup-close-button {
+  color: #94a3b8 !important;
+  font-size: 18px !important;
+  padding: 6px 8px 0 0 !important;
+}
+
+.leaflet-popup-close-button:hover {
+  color: #002060 !important;
+}
+
+/* ─── Navy sidebar ─── */
+.sidebar-navy {
+  background: linear-gradient(180deg, #002a7a 0%, #002060 45%, #001640 100%);
+}
+
+/* ─── Custom map controls ─── */
+.map-fab {
+  @apply absolute z-[1000] flex items-center justify-center;
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(0, 32, 96, 0.10);
+  color: #475569;
+  @apply shadow-panel rounded-xl cursor-pointer transition-all duration-150;
+}
+
+.map-fab:hover {
+  border-color: rgba(0, 32, 96, 0.30);
+  color: #002060;
+}
+
+/* ─── Marker pulse ─── */
+@keyframes markerPulse {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50%       { transform: scale(1.08); opacity: 0.85; }
+}
+
+.marker-pulse {
+  animation: markerPulse 2.4s ease-in-out infinite;
+}
+
+/* ─── Component layer ─── */
+@layer components {
+
+  /* Panels — white cards with a navy hairline + soft lift */
+  .panel-section {
+    background: #ffffff;
+    border: 1px solid rgba(0, 32, 96, 0.10);
+    box-shadow: 0 1px 2px rgba(15, 27, 51, 0.04), 0 6px 16px -10px rgba(15, 27, 51, 0.10);
+    @apply rounded-2xl p-4;
+  }
+
+  /* Section eyebrow */
+  .section-title {
+    @apply text-[11px] font-semibold uppercase text-ink-500 mb-3;
+    letter-spacing: 0.08em;
+  }
+
+  .field-label {
+    @apply text-xs font-medium text-ink-300 mb-1.5 block;
+  }
+
+  /* Inputs */
+  .input-base {
+    background: #ffffff;
+    border: 1px solid rgba(0, 32, 96, 0.16);
+    @apply w-full rounded-xl px-3 py-2.5;
+    @apply text-sm text-ink-50 placeholder-ink-700;
+    @apply focus:outline-none transition-all duration-150;
+  }
+
+  .input-base:focus {
+    border-color: rgba(0, 32, 96, 0.55);
+    box-shadow: 0 0 0 3px rgba(0, 32, 96, 0.10);
+  }
+
+  select.input-base option {
+    background: #ffffff;
+    color: #0f1b33;
+  }
+
+  /* Primary — navy, the single call-to-action color */
+  .btn-primary {
+    @apply flex items-center justify-center gap-2;
+    background: #002060;
+    color: #ffffff;
+    @apply text-sm font-semibold rounded-xl px-4 py-2.5;
+    @apply transition-all duration-150;
+    @apply disabled:opacity-40 disabled:cursor-not-allowed;
+    box-shadow: 0 1px 2px rgba(0, 32, 96, 0.25);
+  }
+
+  .btn-primary:hover:not(:disabled) {
+    background: #001640;
+    transform: translateY(-1px);
+  }
+
+  .btn-primary:active:not(:disabled) {
+    transform: translateY(0);
+  }
+
+  .btn-secondary {
+    @apply flex items-center justify-center gap-2;
+    background: #ffffff;
+    border: 1px solid rgba(0, 32, 96, 0.18);
+    @apply text-ink-200 hover:text-ink-50 text-sm font-medium;
+    @apply rounded-xl px-4 py-2.5 transition-all duration-150;
+    @apply disabled:opacity-40 disabled:cursor-not-allowed;
+  }
+
+  .btn-secondary:hover:not(:disabled) {
+    border-color: rgba(0, 32, 96, 0.45);
+    background: #f5f8fd;
+  }
+
+  .btn-ghost {
+    @apply flex items-center justify-center gap-1.5;
+    @apply text-ink-300 hover:text-ink-50;
+    @apply text-xs font-medium rounded-lg px-3 py-1.5 transition-all duration-150;
+  }
+
+  .btn-ghost:hover {
+    background: rgba(0, 32, 96, 0.06);
+  }
+
+  /* Badges */
+  .badge-success {
+    @apply inline-flex items-center gap-1 text-xs font-medium;
+    @apply bg-accent-green/10 text-accent-green border border-accent-green/25;
+    @apply rounded-full px-2 py-0.5;
+  }
+
+  .badge-error {
+    @apply inline-flex items-center gap-1 text-xs font-medium;
+    @apply bg-accent-red/10 text-accent-red border border-accent-red/25;
+    @apply rounded-full px-2 py-0.5;
+  }
+
+  .badge-warning {
+    @apply inline-flex items-center gap-1 text-xs font-medium;
+    @apply bg-accent-amber/10 text-accent-amber border border-accent-amber/25;
+    @apply rounded-full px-2 py-0.5;
+  }
+
+  .badge-info {
+    @apply inline-flex items-center gap-1 text-xs font-medium;
+    @apply bg-accent-blue/10 text-accent-blue border border-accent-blue/25;
+    @apply rounded-full px-2 py-0.5;
+  }
+
+  /* Sidebar nav tabs (sidebar is navy → white icons; active = white pill, navy content) */
+  .nav-tab {
+    @apply relative flex flex-col items-center justify-center gap-1;
+    @apply w-14 h-14 rounded-2xl cursor-pointer;
+    color: rgba(255, 255, 255, 0.62);
+    @apply transition-all duration-200 ease-out;
+  }
+
+  .nav-tab:hover:not(.active) {
+    background: rgba(255, 255, 255, 0.10);
+    color: #ffffff;
+    transform: translateY(-1px);
+  }
+
+  .nav-tab.active {
+    background: #ffffff;
+    color: #002060;
+    box-shadow: 0 8px 18px -8px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.7);
+  }
+
+  .nav-tab.active:hover {
+    background: #ffffff;
+  }
+
+  /* Glass card (login etc.) */
+  .glass-card {
+    background: rgba(255, 255, 255, 0.96);
+    backdrop-filter: blur(20px);
+    border: 1px solid rgba(0, 32, 96, 0.12);
+    @apply rounded-2xl;
+  }
+}
+
+/* ─── Google Maps InfoWindow — light theme ─── */
+.gm-style .gm-style-iw-a {
+  background: transparent !important;
+}
+.gm-style .gm-style-iw-c {
+  background: #ffffff !important;
+  border: 1px solid rgba(0, 32, 96, 0.12) !important;
+  border-radius: 14px !important;
+  box-shadow: 0 20px 44px -14px rgba(15, 27, 51, 0.25) !important;
+  padding: 0 !important;
+  max-width: 300px !important;
+}
+.gm-style .gm-style-iw-chr {
+  display: none !important;
+}
+.gm-style .gm-style-iw-d {
+  overflow: hidden !important;
+  padding: 0 !important;
+  max-height: none !important;
+}
+.gm-style .gm-style-iw-t::after {
+  background: #ffffff !important;
+  box-shadow: none !important;
+}
+.gm-style .gm-style-iw-tc::after {
+  background: #ffffff !important;
+}
+.gm-style .gm-ui-hover-effect {
+  display: none !important;
+}
+
+/* Fade-in for panels */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(5px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.animate-fade-in {
+  animation: fadeIn 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+}
